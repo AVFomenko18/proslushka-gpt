@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: proslushka-gpt
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-opus-4-8
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
